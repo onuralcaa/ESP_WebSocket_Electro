@@ -1,0 +1,12 @@
+{
+  "name": "esp-electron-ws",
+  "version": "1.0.0",
+  "description": "Electron app to connect to ESP8266 WebSocket server",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^26.0.0"
+  }
+}

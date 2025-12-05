@@ -1,0 +1,42 @@
+# Node / Electron
+node_modules/
+**/node_modules/
+package-lock.json
+yarn.lock
+
+# Build / output
+dist/
+build/
+out/
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Temporary
+.cache/
+.tmp/
+.history/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Arduino / ESP build caches
+*.bin
+*.elf
+*.map
+/build-

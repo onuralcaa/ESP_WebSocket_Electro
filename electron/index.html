@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ESP WebSocket Client</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      :root{
+        --bg:#f5f7fa; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --success:#16a34a; --danger:#dc2626;
+      }
+      html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#111827}
+      .app{max-width:860px;margin:26px auto;padding:18px}
+      .card{background:var(--card);border-radius:10px;box-shadow:0 6px 18px rgba(15,23,42,0.06);padding:16px}
+      header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+      header h1{font-size:20px;margin:0}
+      .controls{display:flex;gap:10px;align-items:center}
+      input[type=text]{padding:8px 10px;border:1px solid #e6e9ee;border-radius:8px;min-width:260px}
+      button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+      button.secondary{background:#e6eefc;color:var(--accent);border:1px solid #dbeafe}
+      button:disabled{opacity:0.6;cursor:not-allowed}
+      .status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+      .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px}
+      .badge.off{background:#fee2e2;color:var(--danger)}
+      .badge.on{background:#dcfce7;color:var(--success)}
+
+      .actions{margin:12px 0;display:flex;gap:10px}
+      .actions button{min-width:100px}
+
+      .log-wrap{margin-top:8px}
+      #log{height:320px;overflow:auto;border-radius:8px;padding:12px;background:#0f172a;color:#e6eefc;font-family:monospace;font-size:13px}
+      .entry{margin-bottom:6px;padding:6px 8px;border-radius:6px}
+      .entry .time{opacity:0.6;margin-right:8px;font-size:12px}
+      .incoming{background:rgba(255,255,255,0.03);color:#e6eefc}
+      .outgoing{background:rgba(255,255,255,0.02);color:#93c5fd}
+      .ack{background:rgba(34,197,94,0.08);color:var(--success)}
+      .json{color:#fef3c7}
+
+      footer{margin-top:12px;font-size:13px;color:var(--muted)}
+      @media (max-width:640px){.controls{flex-direction:column;align-items:flex-start}input[type=text]{width:100%}}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="card">
+        <header>
+          <h1>ESP WebSocket Client</h1>
+          <div class="status">
+            <div id="statusBadge" class="badge off">Kapalı</div>
+          </div>
+        </header>
+
+        <div class="controls">
+          <input id="wsUrl" type="text" value="ws://192.168.4.1:81" placeholder="ws://192.168.4.1:81">
+          <button id="connectBtn">Bağlan</button>
+          <button id="disconnectBtn" class="secondary" style="display:none">Ayrıl</button>
+        </div>
+
+        <div class="actions">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="takeoff" class="secondary">Auto Takeoff</button>
+            <button id="holdAlt" class="secondary">Altitude Hold</button>
+            <button id="land" class="secondary">Land</button>
+          </div>
+        </div>
+
+        <h3 style="margin:8px 0 6px 0">Gelen Veriler</h3>
+        <div class="log-wrap">
+          <div id="log" aria-live="polite"></div>
+        </div>
+
+        <footer>Bağlanmak için ESP'nin AP'sine bağlanın: <strong>ESP_AP</strong> (şifre: <code>12345678</code>)</footer>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
